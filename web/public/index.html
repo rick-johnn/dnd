@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Text Adventure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            grid-template-rows: 60px 1fr;
+            height: 100vh;
+            gap: 1px;
+            background: #333;
+        }
+
+        header {
+            grid-column: 1 / 4;
+            background: #2a2a2a;
+            padding: 15px 20px;
+            border-bottom: 2px solid #4a4a4a;
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: #ffd700;
+        }
+
+        .panel {
+            background: #2a2a2a;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .panel h2 {
+            font-size: 18px;
+            color: #ffd700;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #4a4a4a;
+            padding-bottom: 5px;
+        }
+
+        #character-panel {
+            grid-column: 1;
+        }
+
+        #transcript-panel {
+            grid-column: 2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #inventory-panel {
+            grid-column: 3;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .stat-label {
+            color: #aaa;
+        }
+
+        .stat-value {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .ability-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .ability-score {
+            background: #333;
+            padding: 8px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .ability-name {
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        .ability-value {
+            color: #ffd700;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .ability-mod {
+            color: #fff;
+            font-size: 14px;
+        }
+
+        #transcript {
+            flex: 1;
+            overflow-y: auto;
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .event {
+            margin: 8px 0;
+            padding: 8px;
+            border-left: 3px solid #4a4a4a;
+            background: #252525;
+        }
+
+        .event-time {
+            color: #666;
+            font-size: 11px;
+        }
+
+        .event-type {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            margin-right: 5px;
+            font-weight: bold;
+        }
+
+        .event-type-System { background: #333; color: #aaa; }
+        .event-type-Roll { background: #1e3a8a; color: #93c5fd; }
+        .event-type-Attack { background: #7c2d12; color: #fca5a5; }
+        .event-type-Damage { background: #991b1b; color: #fca5a5; }
+        .event-type-Rest { background: #166534; color: #86efac; }
+        .event-type-EquipmentChange { background: #713f12; color: #fcd34d; }
+
+        .event-message {
+            color: #e0e0e0;
+            margin-top: 4px;
+        }
+
+        #command-box {
+            background: #333;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        #command-input {
+            width: 100%;
+            background: #1a1a1a;
+            color: #fff;
+            border: 1px solid #4a4a4a;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        #command-input:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #4a4a4a;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        button:hover {
+            background: #5a5a5a;
+        }
+
+        button:active {
+            background: #3a3a3a;
+        }
+
+        .item {
+            background: #333;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 4px;
+            border-left: 3px solid #4a4a4a;
+        }
+
+        .item-equipped {
+            border-left-color: #ffd700;
+        }
+
+        .item-name {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .item-desc {
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        #setup-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #1a1a1a;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .setup-box {
+            background: #2a2a2a;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .setup-box h2 {
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin: 15px 0;
+        }
+
+        .form-group label {
+            display: block;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            background: #1a1a1a;
+            color: #fff;
+            border: 1px solid #4a4a4a;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn-primary {
+            background: #ffd700;
+            color: #1a1a1a;
+            font-weight: bold;
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-primary:hover {
+            background: #ffed4e;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .btn-secondary {
+            background: #4a4a4a;
+            color: #fff;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn-secondary:hover {
+            background: #5a5a5a;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        .btn-group button {
+            flex: 1;
+        }
+
+        .ability-method-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .roll-result-item {
+            background: #333;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 4px;
+            border-left: 3px solid #ffd700;
+        }
+
+        .roll-dice {
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .roll-dropped {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .assignment-row {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 10px;
+            margin: 8px 0;
+            align-items: center;
+        }
+
+        .assignment-label {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .assignment-select {
+            width: 100%;
+            padding: 8px;
+            background: #1a1a1a;
+            color: #fff;
+            border: 1px solid #4a4a4a;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .review-section {
+            background: #333;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        .review-abilities {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .review-ability {
+            background: #2a2a2a;
+            padding: 8px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .hp-bar {
+            background: #3a3a3a;
+            height: 20px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 5px 0;
+        }
+
+        .hp-bar-fill {
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .hp-bar-fill.hp-high {
+            background: linear-gradient(90deg, #16a34a, #22c55e);
+        }
+
+        .hp-bar-fill.hp-medium {
+            background: linear-gradient(90deg, #ca8a04, #eab308);
+        }
+    </style>
+</head>
+<body>
+    <!-- Character creation screen -->
+    <div id="setup-screen">
+        <div class="setup-box">
+            <h2>Create Your Character</h2>
+
+            <!-- Step 1: Basic Info -->
+            <div id="step-basic" class="setup-step">
+                <div class="form-group">
+                    <label for="char-name">Character Name</label>
+                    <input type="text" id="char-name" placeholder="Enter name..." value="">
+                </div>
+                <div class="form-group">
+                    <label for="char-class">Class</label>
+                    <select id="char-class">
+                        <option value="Fighter">Fighter</option>
+                        <option value="Rogue">Rogue</option>
+                        <option value="Wizard">Wizard</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="goToAbilityScores()">Next: Ability Scores →</button>
+            </div>
+
+            <!-- Step 2: Ability Scores -->
+            <div id="step-abilities" class="setup-step hidden">
+                <p style="color: #aaa; margin-bottom: 15px;">Choose how to generate your ability scores:</p>
+
+                <div class="ability-method-buttons">
+                    <button class="btn-secondary" onclick="useStandardArray()">Standard Array (15, 14, 13, 12, 10, 8)</button>
+                    <button class="btn-secondary" onclick="rollAbilityScores()">🎲 Roll 4d6 Drop Lowest</button>
+                </div>
+
+                <div id="rolled-scores" class="hidden" style="margin: 20px 0;">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">Your Rolls</h3>
+                    <div id="roll-results"></div>
+                    <button class="btn-secondary" onclick="rollAbilityScores()" style="margin-top: 10px;">🎲 Reroll</button>
+                </div>
+
+                <div id="score-assignment" class="hidden" style="margin: 20px 0;">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">Assign Scores</h3>
+                    <p style="color: #aaa; font-size: 12px; margin-bottom: 10px;">Assign each score to an ability:</p>
+                    <div id="assignment-grid"></div>
+                </div>
+
+                <div class="btn-group" style="margin-top: 20px;">
+                    <button class="btn-secondary" onclick="goBackToBasic()">← Back</button>
+                    <button class="btn-primary" id="btn-continue-portrait" onclick="goToPortrait()" disabled>Next: Portrait →</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Portrait -->
+            <div id="step-portrait" class="setup-step hidden">
+                <p style="color: #aaa; margin-bottom: 15px;">Add a character portrait (optional)</p>
+
+                <div class="form-group">
+                    <label for="portrait-upload">Upload Image (Recommended: 200x200px)</label>
+                    <input type="file" id="portrait-upload" accept="image/*" onchange="handleImageUpload(event)">
+                </div>
+
+                <div id="crop-container" class="hidden" style="margin: 20px 0;">
+                    <p style="color: #aaa; font-size: 12px; margin-bottom: 10px;">Crop your image to a square:</p>
+                    <div id="image-preview-container" style="position: relative; max-width: 300px; margin: 0 auto;">
+                        <canvas id="crop-canvas" style="max-width: 100%; border: 2px solid #4a4a4a;"></canvas>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <button class="btn-secondary" onclick="applyCrop()">✓ Apply Crop</button>
+                        <button class="btn-secondary" onclick="clearPortrait()">✗ Clear</button>
+                    </div>
+                </div>
+
+                <div id="portrait-preview" class="hidden" style="margin: 20px 0; text-align: center;">
+                    <p style="color: #aaa; font-size: 12px; margin-bottom: 5px;">Preview:</p>
+                    <img id="portrait-preview-img" style="width: 150px; height: 150px; border-radius: 8px; border: 2px solid #ffd700;">
+                </div>
+
+                <div class="btn-group" style="margin-top: 20px;">
+                    <button class="btn-secondary" onclick="goBackToAbilities()">← Back</button>
+                    <button class="btn-primary" onclick="goToReview()">Next: Review →</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Review and Create -->
+            <div id="step-review" class="setup-step hidden">
+                <h3 style="color: #ffd700; margin-bottom: 15px;">Review Your Character</h3>
+                <div id="review-content"></div>
+
+                <div class="btn-group" style="margin-top: 20px;">
+                    <button class="btn-secondary" onclick="goBackToPortrait()">← Back</button>
+                    <button class="btn-primary" onclick="createCharacter()">🎲 Begin Adventure!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main game screen -->
+    <div class="container hidden" id="game-screen">
+        <header>
+            <h1>⚔️ D&D Text Adventure</h1>
+        </header>
+
+        <!-- Left Panel: Character Sheet -->
+        <div class="panel" id="character-panel">
+            <h2>Character</h2>
+            <div id="character-info"></div>
+        </div>
+
+        <!-- Center Panel: Transcript -->
+        <div class="panel" id="transcript-panel">
+            <h2>Adventure Log</h2>
+            <div id="transcript"></div>
+            <div id="command-box">
+                <input type="text" id="command-input" placeholder="Type command... (attack, check STR 15, rest, save)" onkeypress="handleCommandInput(event)">
+                <div class="quick-actions">
+                    <button onclick="quickCommand('attack')">⚔️ Attack (AC 15)</button>
+                    <button onclick="quickCommand('check')">🎲 STR Check (DC 15)</button>
+                    <button onclick="quickCommand('damage')">💥 Take 5 Damage</button>
+                    <button onclick="quickCommand('rest')">🛏️ Short Rest</button>
+                    <button onclick="quickCommand('save')">💾 Save Game</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Inventory -->
+        <div class="panel" id="inventory-panel">
+            <h2>Inventory</h2>
+            <div id="inventory-info"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

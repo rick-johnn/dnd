@@ -1,0 +1,386 @@
+{
+  "version": "1.0.0",
+  "gameState": {
+    "version": "1.0.0",
+    "gameId": "b3f2ebcd-c92a-4b7a-98cb-fcabaa1e2162",
+    "createdAt": 1767733862181,
+    "lastModified": 1767733885264,
+    "activeCharacter": {
+      "id": "efe442c7-4c14-4932-95de-f6b554ce84d1",
+      "name": "Thorin",
+      "class": "Fighter",
+      "level": 1,
+      "abilityScores": {
+        "STR": 15,
+        "DEX": 14,
+        "CON": 13,
+        "INT": 10,
+        "WIS": 12,
+        "CHA": 8
+      },
+      "maxHP": 11,
+      "currentHP": 10,
+      "temporaryHP": 0,
+      "armorClass": 12,
+      "speed": 30,
+      "proficiencyBonus": 2,
+      "savingThrowProficiencies": [
+        "STR",
+        "CON"
+      ],
+      "skillProficiencies": [
+        "Acrobatics",
+        "Animal Handling"
+      ],
+      "hitDice": {
+        "total": 1,
+        "current": 0,
+        "dieType": "d10"
+      },
+      "equippedWeapon": "b37cbf00-6736-4a01-88ca-75d1d12ffd0c",
+      "equippedArmor": "ef5eaf61-9d5f-46b2-bca7-9968c455c8b3",
+      "equippedShield": false,
+      "inventory": [
+        "ef5eaf61-9d5f-46b2-bca7-9968c455c8b3",
+        "fceee4e4-fd28-4c98-b1bd-8f6accb54ceb",
+        "b37cbf00-6736-4a01-88ca-75d1d12ffd0c",
+        "bcb9186b-e366-4682-814f-1c1abd417732",
+        "dc9f7ba0-1d1c-4ba7-a8b1-89314b62a1bb",
+        "6312020c-2c31-488f-bc09-18b841834215"
+      ],
+      "currency": {
+        "cp": 0,
+        "sp": 0,
+        "gp": 10,
+        "pp": 0
+      }
+    },
+    "items": [
+      {
+        "id": "ef5eaf61-9d5f-46b2-bca7-9968c455c8b3",
+        "name": "Chain Mail",
+        "type": "armor",
+        "quantity": 1,
+        "weight": 55,
+        "cost": 75,
+        "description": "AC 16",
+        "armorData": {
+          "id": "chain_mail",
+          "name": "Chain Mail",
+          "type": "armor",
+          "armorType": "heavy",
+          "armorClass": "16",
+          "stealthDisadvantage": true,
+          "weight": 55,
+          "cost": 75,
+          "strengthRequirement": 13
+        }
+      },
+      {
+        "id": "fceee4e4-fd28-4c98-b1bd-8f6accb54ceb",
+        "name": "Shield",
+        "type": "armor",
+        "quantity": 1,
+        "weight": 6,
+        "cost": 10,
+        "description": "AC +2",
+        "armorData": {
+          "id": "shield",
+          "name": "Shield",
+          "type": "armor",
+          "armorType": "shield",
+          "armorClass": "+2",
+          "stealthDisadvantage": false,
+          "weight": 6,
+          "cost": 10
+        }
+      },
+      {
+        "id": "b37cbf00-6736-4a01-88ca-75d1d12ffd0c",
+        "name": "Longsword",
+        "type": "weapon",
+        "quantity": 1,
+        "weight": 3,
+        "cost": 15,
+        "description": "1d8 slashing damage",
+        "weaponData": {
+          "id": "longsword",
+          "name": "Longsword",
+          "type": "weapon",
+          "damage": "1d8",
+          "damageType": "slashing",
+          "properties": [
+            "versatile"
+          ],
+          "proficiency": "martial",
+          "versatileDamage": "1d10",
+          "weight": 3,
+          "cost": 15
+        }
+      },
+      {
+        "id": "bcb9186b-e366-4682-814f-1c1abd417732",
+        "name": "Handaxe",
+        "type": "weapon",
+        "quantity": 2,
+        "weight": 2,
+        "cost": 5,
+        "description": "1d6 slashing damage",
+        "weaponData": {
+          "id": "handaxe",
+          "name": "Handaxe",
+          "type": "weapon",
+          "damage": "1d6",
+          "damageType": "slashing",
+          "properties": [
+            "light",
+            "thrown"
+          ],
+          "proficiency": "simple",
+          "range": {
+            "normal": 20,
+            "long": 60
+          },
+          "weight": 2,
+          "cost": 5
+        }
+      },
+      {
+        "id": "dc9f7ba0-1d1c-4ba7-a8b1-89314b62a1bb",
+        "name": "Explorer's Pack",
+        "type": "gear",
+        "quantity": 1,
+        "weight": 59,
+        "cost": 10,
+        "description": "Includes a backpack, bedroll, mess kit, tinderbox, 10 torches, 10 days of rations, and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it."
+      },
+      {
+        "id": "6312020c-2c31-488f-bc09-18b841834215",
+        "name": "Torch",
+        "type": "gear",
+        "quantity": 10,
+        "weight": 1,
+        "cost": 0.01,
+        "description": "A torch burns for 1 hour, providing bright light in a 20-foot radius and dim light for an additional 20 feet."
+      }
+    ],
+    "events": [
+      {
+        "id": "06885e42-5f85-4860-baab-e88a48a3acdd",
+        "timestamp": 1767733862181,
+        "type": "System",
+        "message": "Welcome, Thorin the Fighter! Your adventure begins...",
+        "characterId": "efe442c7-4c14-4932-95de-f6b554ce84d1"
+      },
+      {
+        "id": "51c7e79a-e121-4f65-93f9-98ec76c5d8e2",
+        "timestamp": 1767733869438,
+        "type": "Attack",
+        "message": "Attack with Longsword: 5 (1d20+4) vs AC 15 - MISS",
+        "data": {
+          "attackerId": "efe442c7-4c14-4932-95de-f6b554ce84d1",
+          "weaponName": "Longsword",
+          "attackRoll": {
+            "formula": "1d20+4",
+            "rolls": [
+              1
+            ],
+            "modifier": 4,
+            "total": 5,
+            "criticalSuccess": false,
+            "criticalFailure": true
+          },
+          "hit": false,
+          "critical": false,
+          "targetAC": 15
+        }
+      },
+      {
+        "id": "7f5cd088-4696-4d30-b1cf-52400a5b5be5",
+        "timestamp": 1767733874230,
+        "type": "Attack",
+        "message": "Attack with Longsword: 18 (1d20+4) vs AC 15 - HIT",
+        "data": {
+          "attackerId": "efe442c7-4c14-4932-95de-f6b554ce84d1",
+          "weaponName": "Longsword",
+          "attackRoll": {
+            "formula": "1d20+4",
+            "rolls": [
+              14
+            ],
+            "modifier": 4,
+            "total": 18,
+            "criticalSuccess": false,
+            "criticalFailure": false
+          },
+          "hit": true,
+          "critical": false,
+          "targetAC": 15
+        }
+      },
+      {
+        "id": "bbe642f9-268d-4930-aef8-b8f81a7dcca9",
+        "timestamp": 1767733874230,
+        "type": "Damage",
+        "message": "Damage: 4 slashing",
+        "data": {
+          "damageRoll": {
+            "formula": "1d8+2",
+            "rolls": [
+              2
+            ],
+            "modifier": 2,
+            "total": 4
+          },
+          "damageType": "slashing"
+        }
+      },
+      {
+        "id": "8bfc2204-38f9-43dd-851f-01dbbb5942f2",
+        "timestamp": 1767733879884,
+        "type": "Damage",
+        "message": "Thorin takes 5 slashing damage. HP: 6/11",
+        "data": {
+          "targetId": "efe442c7-4c14-4932-95de-f6b554ce84d1",
+          "amount": 5,
+          "type": "slashing",
+          "damageRoll": {
+            "formula": "5",
+            "rolls": [
+              5
+            ],
+            "modifier": 0,
+            "total": 5
+          },
+          "remainingHP": 6,
+          "temporaryHPAbsorbed": 0
+        }
+      },
+      {
+        "id": "1619ef07-f3d8-4f90-b964-5d5c4e95bbac",
+        "timestamp": 1767733885264,
+        "type": "Rest",
+        "message": "Thorin takes a short rest. Spent 1 hit dice (3) and restored 4 HP. HP: 10/11",
+        "data": {
+          "type": "short",
+          "hitDiceSpent": 1,
+          "hitDiceRolls": [
+            3
+          ],
+          "hpRestored": 4
+        }
+      }
+    ],
+    "lastEventId": "1619ef07-f3d8-4f90-b964-5d5c4e95bbac"
+  },
+  "items": [
+    {
+      "id": "ef5eaf61-9d5f-46b2-bca7-9968c455c8b3",
+      "name": "Chain Mail",
+      "type": "armor",
+      "quantity": 1,
+      "weight": 55,
+      "cost": 75,
+      "description": "AC 16",
+      "armorData": {
+        "id": "chain_mail",
+        "name": "Chain Mail",
+        "type": "armor",
+        "armorType": "heavy",
+        "armorClass": "16",
+        "stealthDisadvantage": true,
+        "weight": 55,
+        "cost": 75,
+        "strengthRequirement": 13
+      }
+    },
+    {
+      "id": "fceee4e4-fd28-4c98-b1bd-8f6accb54ceb",
+      "name": "Shield",
+      "type": "armor",
+      "quantity": 1,
+      "weight": 6,
+      "cost": 10,
+      "description": "AC +2",
+      "armorData": {
+        "id": "shield",
+        "name": "Shield",
+        "type": "armor",
+        "armorType": "shield",
+        "armorClass": "+2",
+        "stealthDisadvantage": false,
+        "weight": 6,
+        "cost": 10
+      }
+    },
+    {
+      "id": "b37cbf00-6736-4a01-88ca-75d1d12ffd0c",
+      "name": "Longsword",
+      "type": "weapon",
+      "quantity": 1,
+      "weight": 3,
+      "cost": 15,
+      "description": "1d8 slashing damage",
+      "weaponData": {
+        "id": "longsword",
+        "name": "Longsword",
+        "type": "weapon",
+        "damage": "1d8",
+        "damageType": "slashing",
+        "properties": [
+          "versatile"
+        ],
+        "proficiency": "martial",
+        "versatileDamage": "1d10",
+        "weight": 3,
+        "cost": 15
+      }
+    },
+    {
+      "id": "bcb9186b-e366-4682-814f-1c1abd417732",
+      "name": "Handaxe",
+      "type": "weapon",
+      "quantity": 2,
+      "weight": 2,
+      "cost": 5,
+      "description": "1d6 slashing damage",
+      "weaponData": {
+        "id": "handaxe",
+        "name": "Handaxe",
+        "type": "weapon",
+        "damage": "1d6",
+        "damageType": "slashing",
+        "properties": [
+          "light",
+          "thrown"
+        ],
+        "proficiency": "simple",
+        "range": {
+          "normal": 20,
+          "long": 60
+        },
+        "weight": 2,
+        "cost": 5
+      }
+    },
+    {
+      "id": "dc9f7ba0-1d1c-4ba7-a8b1-89314b62a1bb",
+      "name": "Explorer's Pack",
+      "type": "gear",
+      "quantity": 1,
+      "weight": 59,
+      "cost": 10,
+      "description": "Includes a backpack, bedroll, mess kit, tinderbox, 10 torches, 10 days of rations, and a waterskin. The pack also has 50 feet of hempen rope strapped to the side of it."
+    },
+    {
+      "id": "6312020c-2c31-488f-bc09-18b841834215",
+      "name": "Torch",
+      "type": "gear",
+      "quantity": 10,
+      "weight": 1,
+      "cost": 0.01,
+      "description": "A torch burns for 1 hour, providing bright light in a 20-foot radius and dim light for an additional 20 feet."
+    }
+  ],
+  "savedAt": 1767733890144
+}

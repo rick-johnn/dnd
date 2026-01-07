@@ -1,0 +1,81 @@
+{
+  "Fighter": {
+    "name": "Fighter",
+    "hitDie": "d10",
+    "primaryAbility": ["STR", "DEX"],
+    "savingThrowProficiencies": ["STR", "CON"],
+    "skillChoices": {
+      "choose": 2,
+      "from": ["Acrobatics", "Animal Handling", "Athletics", "History", "Insight", "Intimidation", "Perception", "Survival"]
+    },
+    "armorProficiencies": ["light", "medium", "heavy", "shield"],
+    "weaponProficiencies": ["simple", "martial"],
+    "startingEquipment": {
+      "default": [
+        "chain_mail",
+        "shield",
+        "longsword",
+        "handaxe",
+        "handaxe",
+        "explorers_pack",
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "torch"
+      ],
+      "currency": { "gp": 10 }
+    }
+  },
+  "Rogue": {
+    "name": "Rogue",
+    "hitDie": "d8",
+    "primaryAbility": ["DEX"],
+    "savingThrowProficiencies": ["DEX", "INT"],
+    "skillChoices": {
+      "choose": 4,
+      "from": ["Acrobatics", "Athletics", "Deception", "Insight", "Intimidation", "Investigation", "Perception", "Performance", "Persuasion", "Sleight of Hand", "Stealth"]
+    },
+    "armorProficiencies": ["light"],
+    "weaponProficiencies": ["simple", "hand crossbow", "longsword", "rapier", "shortsword"],
+    "startingEquipment": {
+      "default": [
+        "leather_armor",
+        "dagger",
+        "dagger",
+        "rapier",
+        "shortbow",
+        "quiver",
+        "burglars_pack",
+        "thieves_tools"
+      ],
+      "currency": { "gp": 25 }
+    }
+  },
+  "Wizard": {
+    "name": "Wizard",
+    "hitDie": "d6",
+    "primaryAbility": ["INT"],
+    "savingThrowProficiencies": ["INT", "WIS"],
+    "skillChoices": {
+      "choose": 2,
+      "from": ["Arcana", "History", "Insight", "Investigation", "Medicine", "Religion"]
+    },
+    "armorProficiencies": [],
+    "weaponProficiencies": ["dagger", "dart", "sling", "quarterstaff", "light crossbow"],
+    "startingEquipment": {
+      "default": [
+        "quarterstaff",
+        "component_pouch",
+        "scholars_pack",
+        "spellbook"
+      ],
+      "currency": { "gp": 15 }
+    }
+  }
+}
